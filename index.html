@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shriyantra Finance – Aapka Vishwaspaatra Loan Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --purple: #3b1f8c;
+    --purple-dark: #25125e;
+    --purple-mid: #4e2daa;
+    --purple-light: #6a3fcb;
+    --gold: #d4a017;
+    --gold-light: #f0c040;
+    --gold-pale: #fff3c4;
+    --white: #ffffff;
+    --gray: #f5f4fb;
+    --text-dark: #1a1040;
+    --text-mid: #4b3d8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Baloo 2', sans-serif;
+    background: #f5f4fb;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    background: var(--purple-dark);
+    color: #cbb8ff;
+    font-size: 13px;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topbar a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: var(--white);
+    box-shadow: 0 2px 18px rgba(59,31,140,0.13);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(59,31,140,0.28);
+    position: relative;
+    overflow: hidden;
+  }
+  .yantra-svg { width: 38px; height: 38px; }
+  .logo-text { line-height: 1.1; }
+  .logo-text .brand { font-size: 20px; font-weight: 800; color: var(--purple); letter-spacing: 0.5px; }
+  .logo-text .tagline { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--gray); color: var(--purple); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--purple-dark) !important;
+    border-radius: 25px !important;
+    padding: 9px 20px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 14px rgba(212,160,23,0.35);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,160,23,0.5) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 3px; background: var(--purple); border-radius: 3px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 55%, var(--purple-light) 100%);
+    position: relative;
+    padding: 70px 24px 80px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+  /* Decorative circles */
+  .hero-circle-1 {
+    position: absolute; width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    top: -150px; right: -100px;
+  }
+  .hero-circle-2 {
+    position: absolute; width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(212,160,23,0.1);
+    bottom: -80px; left: -60px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,160,23,0.2);
+    border: 1px solid rgba(212,160,23,0.5);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 52px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(255,255,255,0.85);
+    max-width: 620px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--purple-dark);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(212,160,23,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,160,23,0.6); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    backdrop-filter: blur(6px);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--white);
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(59,31,140,0.1);
+  }
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+  }
+  .stat-item { padding: 12px; }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--purple);
+    line-height: 1;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-size: 13px; color: #666; margin-top: 4px; font-weight: 500; }
+
+  /* ===== LOAN TYPES SECTION ===== */
+  .section { padding: 64px 24px; }
+  .section-alt { background: var(--white); }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .section-head .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-head h2 {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    color: var(--purple-dark);
+    line-height: 1.25;
+  }
+  .section-head p {
+    font-size: 15px;
+    color: #666;
+    margin-top: 10px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .divider {
+    width: 56px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    border-radius: 4px;
+    margin: 14px auto 0;
+  }
+
+  /* LOAN CARDS */
+  .loan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .loan-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px 22px;
+    box-shadow: 0 4px 20px rgba(59,31,140,0.08);
+    border: 1.5px solid rgba(59,31,140,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .loan-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .loan-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(59,31,140,0.16); }
+  .loan-card:hover::before { transform: scaleX(1); }
+  .loan-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--gray), #e8e2ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  .loan-card h3 { font-size: 16px; font-weight: 700; color: var(--purple-dark); margin-bottom: 6px; }
+  .loan-card p { font-size: 13px; color: #777; line-height: 1.55; }
+  .loan-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    text-decoration: none;
+  }
+  .loan-link:hover { color: var(--gold); }
+
+  /* ===== APPLY FORM ===== */
+  .apply-section {
+    background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+    padding: 70px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .apply-section::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(212,160,23,0.08);
+  }
+  .apply-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .apply-text h2 { font-size: 32px; font-weight: 800; color: var(--white); line-height: 1.25; margin-bottom: 14px; }
+  .apply-text h2 span { color: var(--gold-light); }
+  .apply-text p { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+  .apply-text ul { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .apply-text ul li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 500;
+  }
+  .check-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(212,160,23,0.25);
+    border: 1.5px solid var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px; color: var(--gold-light);
+  }
+  .apply-form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px 28px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  }
+  .apply-form-card h3 { font-size: 20px; font-weight: 800; color: var(--purple-dark); margin-bottom: 20px; text-align: center; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-mid); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Baloo 2', sans-serif;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fafafa;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--purple-light); background: var(--white); }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--purple-dark);
+    font-weight: 800;
+    font-size: 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Baloo 2', sans-serif;
+    box-shadow: 0 6px 20px rgba(212,160,23,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 6px;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,160,23,0.5); }
+
+  /* ===== WHY US ===== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .why-card {
+    background: linear-gradient(145deg, var(--white), var(--gray));
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1.5px solid rgba(59,31,140,0.07);
+    transition: transform 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-icon { font-size: 38px; margin-bottom: 14px; }
+  .why-card h3 { font-size: 15px; font-weight: 700; color: var(--purple-dark); margin-bottom: 6px; }
+  .why-card p { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    position: relative;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(59,31,140,0.08);
+    position: relative;
+    border: 1.5px solid rgba(59,31,140,0.06);
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: var(--white);
+    font-weight: 800;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .step-card h3 { font-size: 15px; font-weight: 700; color: var(--purple-dark); margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 4px 20px rgba(59,31,140,0.08);
+    border-left: 4px solid var(--gold);
+  }
+  .testimonial-text { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: white; font-weight: 700;
+  }
+  .author-name { font-weight: 700; font-size: 14px; color: var(--purple-dark); }
+  .author-loc { font-size: 12px; color: #999; }
+  .stars { color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+
+  /* ===== BANKS ===== */
+  .banks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+  }
+  .bank-chip {
+    background: var(--white);
+    border: 1.5px solid rgba(59,31,140,0.12);
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    box-shadow: 0 2px 10px rgba(59,31,140,0.07);
+    transition: all 0.2s;
+  }
+  .bank-chip:hover { background: var(--purple); color: var(--white); border-color: var(--purple); }
+
+  /* ===== CONTACT ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .contact-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(59,31,140,0.08);
+    border: 1.5px solid rgba(59,31,140,0.07);
+  }
+  .contact-icon { font-size: 36px; margin-bottom: 14px; }
+  .contact-card h3 { font-size: 14px; font-weight: 700; color: var(--text-mid); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-card p { font-size: 15px; font-weight: 700; color: var(--purple-dark); }
+  .contact-card a { color: var(--purple); text-decoration: none; font-weight: 700; }
+  .contact-card a:hover { color: var(--gold); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--purple-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 24px 24px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+  .footer-brand .brand { font-size: 22px; font-weight: 800; color: var(--white); }
+  .footer-brand .tagline { font-size: 12px; color: var(--gold-light); letter-spacing: 1px; margin-bottom: 14px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; }
+  .footer-col h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .nbfc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212,160,23,0.12);
+    border: 1px solid rgba(212,160,23,0.3);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 12px;
+  }
+
+  /* ===== FLOATING CTA ===== */
+  .floating-call {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--purple-dark);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 8px 28px rgba(212,160,23,0.5);
+    cursor: pointer;
+    z-index: 9999;
+    animation: pulse 2s infinite;
+    text-decoration: none;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 28px rgba(212,160,23,0.5); }
+    50% { box-shadow: 0 8px 40px rgba(212,160,23,0.8), 0 0 0 12px rgba(212,160,23,0.1); }
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap {
+    background: var(--gold);
+    padding: 9px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-track span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    flex-shrink: 0;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--white);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .apply-inner { grid-template-columns: 1fr; gap: 24px; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .topbar { font-size: 11px; }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== EMI CALCULATOR ===== */
+  .emi-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 8px 36px rgba(59,31,140,0.12);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .emi-card h3 { font-size: 20px; font-weight: 800; color: var(--purple-dark); margin-bottom: 24px; text-align: center; }
+  .slider-group { margin-bottom: 20px; }
+  .slider-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+  .slider-label span { color: var(--purple); font-weight: 800; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+    height: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .emi-result {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 24px;
+    color: white;
+  }
+  .emi-result .label { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+  .emi-result .amount { font-size: 36px; font-weight: 800; font-family: 'Rajdhani', sans-serif; color: var(--gold-light); }
+  .emi-result .per { font-size: 14px; color: rgba(255,255,255,0.7); }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <span>🏆 NBFC Registered | RBI Compliant | India ke Leading Banks ki DSA</span>
+  <span>📞 <a href="tel:9829247074">9829247074</a> &nbsp;|&nbsp; 📧 <a href="mailto:shriyantrafiance@gmail.com">shriyantrafiance@gmail.com</a></span>
+</div>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>🏠 Home Loan – Apna Ghar Banao &nbsp;•&nbsp;</span>
+    <span>💼 Business Loan – Business Ko Urao &nbsp;•&nbsp;</span>
+    <span>🚗 Car Loan – Sapna Car Ka &nbsp;•&nbsp;</span>
+    <span>📋 CV Loan – Commercial Vehicle Finance &nbsp;•&nbsp;</span>
+    <span>🏦 Personal Loan – Zaroorat Ke Waqt Saath &nbsp;•&nbsp;</span>
+    <span>🌾 Gold Loan – Sone Pe Loan &nbsp;•&nbsp;</span>
+    <span>🏠 Home Loan – Apna Ghar Banao &nbsp;•&nbsp;</span>
+    <span>💼 Business Loan – Business Ko Urao &nbsp;•&nbsp;</span>
+    <span>🚗 Car Loan – Sapna Car Ka &nbsp;•&nbsp;</span>
+    <span>📋 CV Loan – Commercial Vehicle Finance &nbsp;•&nbsp;</span>
+    <span>🏦 Personal Loan – Zaroorat Ke Waqt Saath &nbsp;•&nbsp;</span>
+    <span>🌾 Gold Loan – Sone Pe Loan &nbsp;•&nbsp;</span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg class="yantra-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,10 90,70 10,70" fill="none" stroke="#d4a017" stroke-width="5"/>
+        <polygon points="50,90 90,30 10,30" fill="none" stroke="#f0c040" stroke-width="5"/>
+        <circle cx="50" cy="50" r="12" fill="#d4a017" opacity="0.8"/>
+        <circle cx="50" cy="50" r="20" stroke="#d4a017" stroke-width="2.5" fill="none"/>
+        <circle cx="50" cy="50" r="30" stroke="#f0c040" stroke-width="1.5" fill="none" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="brand">Shriyantra Finance</div>
+      <div class="tagline">Aapka Loan Partner</div>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#loans">Loans</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#emi">EMI Calculator</a></li>
+    <li><a href="#banks">Banks</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#apply" class="nav-cta">✨ Apply Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-badge">✦ NBFC Registered | DSA to Leading Banks</div>
+  <h1>Loan Chahiye?<br><span>Sahi Jagah Aaye Ho!</span></h1>
+  <p>Shriyantra Finance aapko leading banks se seedha loan dilata hai — Home Loan, Business Loan, Car Loan aur bahut kuch — Fast, Simple, Bharosemand.</p>
+  <div class="hero-btns">
+    <a href="#apply" class="btn-primary">🚀 Abhi Apply Karo</a>
+    <a href="tel:9829247074" class="btn-secondary">📞 Baat Karo</a>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Santusht Grahak 😊</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15<span>+</span></div>
+      <div class="stat-label">Bank Partners 🏦</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">₹50<span>Cr+</span></div>
+      <div class="stat-label">Loans Disbursed 💰</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">72<span>Hr</span></div>
+      <div class="stat-label">Avg Approval Time ⚡</div>
+    </div>
+  </div>
+</div>
+
+<!-- Loan Types -->
+<section class="section" id="loans">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Hamare Products</div>
+      <h2>Kaunsa Loan Chahiye Aapko?</h2>
+      <p>Ghar ho, business ho, gaadi ho ya koi bhi zaroorat — hum har kaam ke liye sahi loan dhoondh ke dete hain.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="loan-grid">
+      <div class="loan-card fade-in">
+        <div class="loan-icon">🏠</div>
+        <h3>Home Loan</h3>
+        <p>Apna sapna ghar banao ya kharido. Best interest rates, asaan process.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">💼</div>
+        <h3>Business Loan</h3>
+        <p>Dukaan badhaao, factory lagao. Bina mushkil ke business loan lo.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">🚗</div>
+        <h3>Car Loan</h3>
+        <p>Naya ya purana — koi bhi gaadi lo, loan aasaan milega.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">🚛</div>
+        <h3>CV Loan</h3>
+        <p>Truck, Bus, Tractor — Commercial Vehicle ke liye special loan.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">👤</div>
+        <h3>Personal Loan</h3>
+        <p>Shaadi, padhai, ilaaj ya koi bhi zaroorat — personal loan jaldi milega.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">🏗️</div>
+        <h3>Loan Against Property</h3>
+        <p>Apni property par loan lo — zyada amount, kam interest.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">🌾</div>
+        <h3>Gold Loan</h3>
+        <p>Ghar ka sona kaam aayega. Turant paisa, koi mushkil nahi.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+      <div class="loan-card fade-in">
+        <div class="loan-icon">📋</div>
+        <h3>CE Loan</h3>
+        <p>Construction Equipment — JCB, Crane ke liye special finance.</p>
+        <a class="loan-link" href="#apply">Apply Karo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Apply Section -->
+<section class="apply-section" id="apply">
+  <div class="apply-inner">
+    <div class="apply-text">
+      <h2>Abhi Apply Karo,<br><span>Jaldi Response Pao!</span></h2>
+      <p>Ghar baithe apply karo. Hum aapko sahi bank se, sahi deal pe connect karenge — bilkul FREE!</p>
+      <ul>
+        <li><span class="check-circle">✓</span> Koi hidden charge nahi</li>
+        <li><span class="check-circle">✓</span> Minimum documents</li>
+        <li><span class="check-circle">✓</span> 72 ghante mein response</li>
+        <li><span class="check-circle">✓</span> Ghar tak service</li>
+        <li><span class="check-circle">✓</span> Sabhi banks se best deal</li>
+      </ul>
+    </div>
+    <div class="apply-form-card">
+      <h3>🎯 Free Loan Consultation</h3>
+      <div class="form-group">
+        <label>Aapka Naam</label>
+        <input type="text" placeholder="Jaise: Ramesh Kumar"/>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="10 digit mobile number"/>
+      </div>
+      <div class="form-group">
+        <label>Kaunsa Loan Chahiye</label>
+        <select>
+          <option value="">-- Select Karo --</option>
+          <option>Home Loan</option>
+          <option>Business Loan</option>
+          <option>Car Loan</option>
+          <option>CV Loan</option>
+          <option>Personal Loan</option>
+          <option>Gold Loan</option>
+          <option>Loan Against Property</option>
+          <option>CE Loan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Loan Amount (Approx)</label>
+        <select>
+          <option>₹1 Lakh – ₹5 Lakh</option>
+          <option>₹5 Lakh – ₹20 Lakh</option>
+          <option>₹20 Lakh – ₹50 Lakh</option>
+          <option>₹50 Lakh – ₹1 Crore</option>
+          <option>₹1 Crore se zyada</option>
+        </select>
+      </div>
+      <button class="form-submit" onclick="alert('Shukriya! Hamara team 24 ghante mein aapse sampark karega. 🙏')">
+        🚀 Loan Apply Karo — FREE!
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Kyun Chunen Humein</div>
+      <h2>Shriyantra Finance — Kyun Alag Hai?</h2>
+      <p>Leading banks ki DSA hain hum. Matlab aapko seedha best deal milti hai.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">🏦</div>
+        <h3>Bank Direct Deal</h3>
+        <p>Hum directly leading banks ke saath kaam karte hain — beech mein koi nahi.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">⚡</div>
+        <h3>Jaldi Process</h3>
+        <p>Documents submit karo — hum baaki kaam karenge. Fast approval guaranteed.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🤝</div>
+        <h3>Personal Service</h3>
+        <p>Har customer ko personal attention. Ghar tak aake service dete hain.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">💯</div>
+        <h3>Zero Hidden Charge</h3>
+        <p>Jo bataya wohi milega. Koi surprise charge nahi.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📱</div>
+        <h3>Ghar Baithe Apply</h3>
+        <p>Ek call ya message — hum aapke paas ayenge. Bank tak jaane ki zaroorat nahi.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🔒</div>
+        <h3>NBFC Registered</h3>
+        <p>Hum RBI guidelines ke saath, pura registered aur trustworthy hain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section" id="process">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Itna Aasaan Hai</div>
+      <h2>Loan Kaise Milega? Bas 4 Step!</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="process-steps">
+      <div class="step-card fade-in">
+        <div class="step-num">1</div>
+        <h3>📞 Call Karo</h3>
+        <p>9829247074 par call karo ya form bhar do — bilkul FREE.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">2</div>
+        <h3>📋 Documents</h3>
+        <p>Aadhar, PAN, income proof — simple documents batao. Hum guide karenge.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">3</div>
+        <h3>🏦 Bank Match</h3>
+        <p>Hum aapke liye best bank aur best rate dhundhte hain — sab compare karke.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-num">4</div>
+        <h3>💰 Paisa Aaya!</h3>
+        <p>Loan approve hote hi seedha aapke account mein paisa aa jaata hai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMI Calculator -->
+<section class="section section-alt" id="emi">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">EMI Calculator</div>
+      <h2>Kitni EMI Banti Hai Aapki?</h2>
+      <p>Abhi calculate karo — free mein!</p>
+      <div class="divider"></div>
+    </div>
+    <div class="emi-card fade-in">
+      <h3>🧮 EMI Calculator</h3>
+      <div class="slider-group">
+        <div class="slider-label">Loan Amount <span id="loanAmt">₹10,00,000</span></div>
+        <input type="range" id="loanSlider" min="100000" max="10000000" step="50000" value="1000000"
+          oninput="calcEMI()"/>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">Interest Rate (% per year) <span id="rateVal">9%</span></div>
+        <input type="range" id="rateSlider" min="7" max="20" step="0.5" value="9"
+          oninput="calcEMI()"/>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">Loan Duration <span id="tenureVal">5 Saal</span></div>
+        <input type="range" id="tenureSlider" min="1" max="30" step="1" value="5"
+          oninput="calcEMI()"/>
+      </div>
+      <div class="emi-result">
+        <div class="label">Aapki Monthly EMI Hogi</div>
+        <div class="amount" id="emiResult">₹20,758</div>
+        <div class="per">per month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partner Banks -->
+<section class="section" id="banks">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Hamare Bank Partners</div>
+      <h2>India ke Leading Banks Ke Saath Hain Hum</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="banks-row fade-in">
+      <div class="bank-chip">🏦 SBI</div>
+      <div class="bank-chip">🏦 HDFC Bank</div>
+      <div class="bank-chip">🏦 ICICI Bank</div>
+      <div class="bank-chip">🏦 Axis Bank</div>
+      <div class="bank-chip">🏦 Kotak Mahindra</div>
+      <div class="bank-chip">🏦 PNB</div>
+      <div class="bank-chip">🏦 Bank of Baroda</div>
+      <div class="bank-chip">🏦 Canara Bank</div>
+      <div class="bank-chip">🏦 Union Bank</div>
+      <div class="bank-chip">🏦 Bajaj Finserv</div>
+      <div class="bank-chip">🏦 IDFC First</div>
+      <div class="bank-chip">🏦 Yes Bank</div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Customer Kehte Hain</div>
+      <h2>Log Kya Bol Rahe Hain?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Mujhe ghar ke liye loan chahiye tha. Sanjay ji ne bilkul asaan bana diya. 3 din mein loan approve ho gaya. Bahut bahut dhanyawad!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Ramesh Sharma</div>
+            <div class="author-loc">📍 Sikar, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Business loan ke liye 4 jagah gayi thi, kahin kuch nahi hua. Yahan se ek hafte mein paisa aa gaya. Sach mein bhagwan ki tarah help ki."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Meena Devi</div>
+            <div class="author-loc">📍 Chomu, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Truck ka loan lena tha. Pehle badi mushkil lagti thi. Shriyantra Finance ne sara kaam kar diya. Ab mera naya truck chal raha hai!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Suresh Meena</div>
+            <div class="author-loc">📍 Dausa, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="eyebrow">Baat Karo Humse</div>
+      <h2>Koi Bhi Sawaal — Hum Hain Aapke Liye</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card fade-in">
+        <div class="contact-icon">👤</div>
+        <h3>Contact Person</h3>
+        <p>Sanjay Kumar Goswami</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📞</div>
+        <h3>Call Karo</h3>
+        <p><a href="tel:9829247074">9829 247 074</a></p>
+        <p><a href="tel:7357547074">7357 547 074</a></p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📧</div>
+        <h3>Email Karo</h3>
+        <p><a href="mailto:shriyantrafiance@gmail.com">shriyantrafiance@gmail.com</a></p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/919829247074" target="_blank">WhatsApp pe Message Karo</a></p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 32px;">
+      <div class="nbfc-badge">🔒 NBFC Registered | RBI Guidelines ke anusaar kaam karte hain</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand">Shriyantra Finance</div>
+      <div class="tagline">Aapka Vishwaspaatra Loan Partner</div>
+      <p>Hum India ke leading banks ki authorized DSA hain. Ghar loan ho, business loan ho ya koi bhi zaroorat — hum aapke saath hain, hamesha.</p>
+      <div class="nbfc-badge" style="margin-top:16px;">✦ NBFC Registered Company</div>
+    </div>
+    <div class="footer-col">
+      <h4>Hamare Products</h4>
+      <ul>
+        <li><a href="#apply">Home Loan</a></li>
+        <li><a href="#apply">Business Loan</a></li>
+        <li><a href="#apply">Car Loan</a></li>
+        <li><a href="#apply">CV Loan</a></li>
+        <li><a href="#apply">Personal Loan</a></li>
+        <li><a href="#apply">Gold Loan</a></li>
+        <li><a href="#apply">CE Loan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#loans">Loan Types</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#emi">EMI Calculator</a></li>
+        <li><a href="#banks">Bank Partners</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="tel:9829247074">📞 Call Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Shriyantra Finance. All Rights Reserved. | Designed with ❤️ for Bharat</p>
+    <p style="margin-top:6px; font-size: 11px;">DSA to Leading Banks | NBFC Registered | RBI Compliant</p>
+  </div>
+</footer>
+
+<!-- Floating Call Button -->
+<a class="floating-call" href="tel:9829247074" title="Call Now">📞</a>
+
+<script>
+// EMI Calculator
+function calcEMI() {
+  const P = parseFloat(document.getElementById('loanSlider').value);
+  const annualRate = parseFloat(document.getElementById('rateSlider').value);
+  const years = parseInt(document.getElementById('tenureSlider').value);
+
+  const r = annualRate / 12 / 100;
+  const n = years * 12;
+  const emi = r === 0 ? P/n : P * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+
+  document.getElementById('loanAmt').textContent = '₹' + P.toLocaleString('en-IN');
+  document.getElementById('rateVal').textContent = annualRate + '%';
+  document.getElementById('tenureVal').textContent = years + (years === 1 ? ' Saal' : ' Saal');
+  document.getElementById('emiResult').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+}
+calcEMI();
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Close nav on link click (mobile)
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
